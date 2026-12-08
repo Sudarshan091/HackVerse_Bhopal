@@ -29,6 +29,7 @@ The pinned environment was verified with Python 3.15.0. Copy `.env.example` to `
 
 Open [Unbin on port 8000](http://127.0.0.1:8000). SQLite creates `instance/unbin.sqlite3` on startup. Keep using the same host in your browser, as `localhost` and `127.0.0.1` have separate cookie stores.
 
+
 ```bash
 curl -fsS http://127.0.0.1:8000/health
 .venv/bin/python -m pytest -q
@@ -40,6 +41,7 @@ The health endpoint checks the app and reports whether the model and key are con
 For an optional Gunicorn run behind HTTPS, set `SESSION_COOKIE_SECURE=1` and start the app with `.venv/bin/gunicorn --timeout 60 'app:create_app()'`. Keep the SQLite instance directory on a persistent local disk.
 
 ## Deploy on Vercel
+url=https://unbin-nine.vercel.app/
 
 The Vercel configuration uses the Flask preset, Python 3.14, and the Mumbai region. The build copies the existing static assets to Vercel’s CDN directory. Connect a Turso database to the Vercel project and set `GEMINI_API_KEY`, `GEMINI_MODEL`, and a deployment-specific `SECRET_KEY` in the Production environment. Turso supplies `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Keep the session secret stable across redeploys.
 
