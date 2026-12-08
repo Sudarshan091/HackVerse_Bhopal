@@ -1,0 +1,19 @@
+{
+  "is_waste_item": true,
+  "item_name": "Damaged battery",
+  "category": "battery_waste",
+  "materials": ["Lithium-ion battery pack", "Protective casing"],
+  "visual_observations": ["The battery casing is visibly swollen"],
+  "visible_condition": "Visible swelling suggests battery damage.",
+  "confidence": 0.96,
+  "hazards": ["damaged_swollen_or_leaking_battery"],
+  "needs_clarification": false,
+  "clarification_question": "",
+  "clarification_options": [],
+  "suggested_route": "repair",
+  "route_reason": "Synthetic candidate supplied to demonstrate a safety rejection.",
+  "alternatives": ["reuse", "donate"],
+  "recommended_steps": [],
+  "prohibited_actions": [],
+  "uncertainty_note": "This scenario uses a simulated AI recommendation and a representative photograph."
+}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">AI-powered circular economy</p>
+    <h1 id="hero-title">Before you throw it away, <em>find its next life.</em></h1>
+    <p class="hero-subtitle">Upload a photo. Unbin identifies your item, asks about its condition, and checks AI recommendations against independent safety rules. Discover what you can recover and track what you actually save.</p>
+    <div class="hero-actions">
+      <a id="scan-cta" class="button primary" href="#scan">Scan an item {{ icon("down") }}</a>
+      <button id="offline-demo" class="button option" type="button">Try interactive demo {{ icon("right") }}</button>
+    </div>
+  </div>
+  <div class="hero-visual"><img class="hero-image" src="{{ url_for('static', filename='images/second-life.webp') }}" width="1440" height="960" alt="A green glass bottle, a ceramic mug, and folded cardboard on a sage-green surface"></div>
+</section>
+
+<section id="scan" class="scan-card surface" tabindex="-1" aria-labelledby="scan-title">
+  <div class="scan-intro">
+    <h2 id="scan-title">Scan a household item</h2>
+    <p>Choose a photo that shows one item and any visible damage.</p>
+  </div>
+  <div class="scan-controls">
+    <form id="scan-form" action="/api/analyze" method="post" enctype="multipart/form-data"
+          data-upload-limit="{{ config.MAX_IMAGE_BYTES }}" data-upload-label="{{ config.MAX_IMAGE_LABEL }}">
+      <div class="drop-area" id="drop-area">
+        <div id="pick-state">
+          <div class="upload-buttons">
+            <button id="choose-photo" class="button primary" type="button" aria-describedby="file-rules">{{ icon("up") }} Upload photo</button>
+            <button id="capture-photo" class="button option" type="button" aria-describedby="file-rules">{{ icon("camera") }} Use camera</button>
+          </div>
+          <p class="drop-hint">Or drag and drop a photo here</p>
+          <p class="micro" id="file-rules">JPEG, PNG, WebP · Up to {{ config.MAX_IMAGE_LABEL }}</p>
+        </div>
+        <div id="preview-state" class="preview-state" hidden>
+          <img id="input-preview" alt="Photo selected for analysis">
+          <div>
+            <strong id="filename"></strong>
+            <div class="inline-actions">
+              <button id="replace-photo" class="button option" type="button">Replace</button>
+              <button id="remove-photo" class="button option" type="button">Remove</button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="image-input" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+      </div>
+      <button id="analyze-photo" class="button primary scan-submit" type="submit" disabled>
+        <span id="analyze-label">Analyze photo</span>{{ icon("external") }}
+      </button>
+    </form>
+    <div class="loading-row" role="status">
+      <span id="scan-spinner" class="spinner" aria-hidden="true" hidden></span><span id="scan-status"></span>
+    </div>
+    <p id="scan-error" class="error" role="alert" hidden></p>
+    <noscript><p>Enable JavaScript to preview and analyze your photo.</p></noscript>
+  </div>
+</section>
+
+<section id="how-it-works" class="how-it-works" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ol class="process" role="list">
+    <li><span class="process-icon" aria-hidden="true">1</span><div><strong>Identify and clarify</strong><span>Gemini examines the photo. You answer when condition changes the decision.</span></div></li>
+    <li><span class="process-icon" aria-hidden="true">2</span><div><strong>Check safety</strong><span>Independent rules can reject an unsafe recommendation.</span></div></li>
+    <li><span class="process-icon" aria-hidden="true">3</span><div><strong>Recover and record</strong><span>Follow the route and log your completed action in My Impact.</span></div></li>
+  </ol>
+</section>
+
+<section id="result" class="results" aria-labelledby="result-title" hidden>
+  <div id="demo-notice" class="sample-notice" hidden>
+    <div>
+      <p class="eyebrow">Synthetic demo</p>
+      <p>Practice with a sample. The demo leaves My Impact unchanged.</p>
+    </div>
+    <div class="sample-cases" role="group" aria-label="Demo cases">
+      <button class="button option" type="button" data-demo-case="charger" aria-pressed="false">Phone charger</button>
+      <button class="button option" type="button" data-demo-case="battery" aria-pressed="false">Damaged battery</button>
+    </div>
+    <p id="sample-status" class="micro" role="status"></p>
+    <p id="sample-error" class="error" role="alert" hidden></p>
+  </div>
+  <header class="result-heading">
+    <img id="result-image" class="result-photo" alt="Analyzed item" hidden>
+    <div>
+      <p id="result-kicker" class="eyebrow"></p>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-category" class="tag"></p>
+    </div>
+    <figure class="sample-photo" data-sample-photo="charger" hidden>
+      <img src="{{ url_for('static', filename='images/demo-charger.webp') }}" width="467" height="700" loading="lazy" alt="A wall charger and USB cable on a wooden surface">
+      <figcaption>Representative sample photo</figcaption>
+    </figure>
+    <figure class="sample-photo" data-sample-photo="battery" hidden>
+      <img src="{{ url_for('static', filename='images/demo-battery.webp') }}" width="900" height="675" loading="lazy" alt="Side view of a visibly swollen phone battery">
+      <figcaption>Representative sample photo</figcaption>
+    </figure>
+  </header>
+  <section id="recommendation" class="surface result-panel recommendation" aria-labelledby="route-title">
+    <div class="decision-summary">
+      <div>
+        <p class="eyebrow">Unbin’s recovery decision</p>
+        <h3 id="route-title" tabindex="-1"></h3>
+        <p id="route-reason" class="decision-reason"></p>
+        <p id="override-reason" class="decision-note" hidden></p>
+      </div>
+      <div id="decision-evidence" class="decision-evidence" hidden>
+        <h4>Decision reasoning</h4>
+        <dl id="evidence-rows"></dl>
+        <ul id="pathways" aria-labelledby="pathways-title"></ul>
+        <span id="pathways-title" class="sr-only">Recovery pathways</span>
+      </div>
+    </div>
+    <section id="warnings" class="warnings" aria-labelledby="warnings-title" hidden>
+      <div class="warning-header">
+        <span class="warning-icon">{{ icon("warning") }}</span>
+        <div>
+          <h4 id="warnings-title">Safety warning</h4>
+          <p id="safety-rule" hidden></p>
+        </div>
+      </div>
+      <p id="rejected-suggestion" class="rejected-suggestion" hidden></p>
+      <ul id="warnings-list"></ul>
+    </section>
+    <section id="demo-comparison" class="clarification demo-comparison" aria-labelledby="comparison-title" hidden>
+      <h4 id="comparison-title">Same charger. Different outcomes.</h4>
+      <p>Choose a condition to compare the recovery decisions.</p>
+      <div id="comparison-options" class="comparison-options" role="group" aria-labelledby="comparison-title"></div>
+      <div class="loading-row" role="status">
+        <span id="compare-spinner" class="spinner" aria-hidden="true" hidden></span><span id="compare-status"></span>
+      </div>
+      <p id="compare-error" class="error" role="alert" hidden></p>
+    </section>
+    <section id="clarification" class="clarification" aria-labelledby="question" hidden>
+      <p class="eyebrow">Condition check</p>
+      <h4 id="question"></h4>
+      <p id="clarification-hint">Answer from what you already know about the item.</p>
+      <div id="options" class="option-list" role="group" aria-labelledby="question" aria-describedby="clarification-hint"></div>
+      <div class="loading-row" role="status">
+        <span id="refine-spinner" class="spinner" aria-hidden="true" hidden></span><span id="refine-status"></span>
+      </div>
+      <p id="refine-error" class="error" role="alert" hidden></p>
+    </section>
+  </section>
+  <div class="result-grid">
+    <section class="surface result-panel" aria-labelledby="item-detail-title">
+      <h3 class="panel-title" id="item-detail-title">Gemini observations</h3>
+      <dl class="item-facts">
+        <dt id="visible-condition-label">Visible condition</dt><dd id="condition"></dd>
+        <dt>Likely materials</dt><dd id="materials"></dd>
+        <dt>Visible details</dt><dd><ul id="observations"></ul></dd>
+      </dl>
+      <div class="uncertainty">
+        <h4>What’s uncertain</h4>
+        <p id="uncertainty"></p>
+      </div>
+      <p id="scan-meta" class="micro result-meta"></p>
+    </section>
+    <section id="next-steps" class="surface result-panel" aria-labelledby="next-steps-title">
+      <h3 class="panel-title" id="next-steps-title">What you can do</h3>
+      <ul id="checklist" class="checklist"></ul>
+      <h4>Actions to avoid</h4>
+      <ul id="prohibited" class="plain-list"></ul>
+      <h4>Why separate it?</h4>
+      <p id="disposal-note"></p>
+    </section>
+  </div>
+  <section id="completion-panel" class="surface result-panel completion-panel" aria-labelledby="complete-title" hidden>
+    <div>
+      <h3 class="panel-title" id="complete-title">Log your recovery</h3>
+      <p>Confirm the route after you’ve completed the action.</p>
+    </div>
+    <div>
+      <form id="action-form">
+        <label>Completed route <select id="completed-route" required></select></label>
+        <div class="measurement-fields">
+          <label>Value received (₹) <input id="value" type="number" min="0" max="10000000" step=".01" placeholder="Optional"></label>
+          <label>Measured weight (kg) <input id="weight" type="number" min="0" max="10000" step=".001" placeholder="Optional"></label>
+        </div>
+        <p class="micro">Optional amounts are user-reported.</p>
+        <button id="complete-action" type="submit" class="button primary">Confirm completed action {{ icon("check") }}</button>
+      </form>
+      <div id="action-feedback" class="action-feedback">
+        <p id="action-status" role="status"></p>
+        <p id="action-total" class="micro" hidden></p>
+        <a id="impact-link" href="/impact" class="button option" hidden>Open My Impact {{ icon("external") }}</a>
+      </div>
+      <p id="action-error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+</section>
+{% endblock %}

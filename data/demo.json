@@ -1,0 +1,19 @@
+{
+  "is_waste_item": true,
+  "item_name": "Phone charger",
+  "category": "e_waste",
+  "materials": ["Plastic casing", "Metal contacts", "Insulated cable"],
+  "visual_observations": ["A plug and charging cable", "The cable insulation cannot be inspected fully"],
+  "visible_condition": "No obvious damage in the example. Functionality is unknown.",
+  "confidence": 0.97,
+  "hazards": [],
+  "needs_clarification": true,
+  "clarification_question": "What is the charger’s condition?",
+  "clarification_options": ["working_no_known_damage", "not_working", "exposed_wiring_or_burn_marks", "unsure"],
+  "suggested_route": "needs_confirmation",
+  "route_reason": "The recovery route depends on condition.",
+  "alternatives": [],
+  "recommended_steps": [],
+  "prohibited_actions": [],
+  "uncertainty_note": "This is a synthetic example."
+}

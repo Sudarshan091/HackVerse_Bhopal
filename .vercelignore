@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv*/
+.git/
+.agents/
+.codex/
+.aws/
+.vercel/
+__pycache__/
+.pytest_cache/
+instance/
+*.db
+*.sqlite3
+uploads/
+tests/
+.DS_Store

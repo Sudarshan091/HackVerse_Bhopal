@@ -1,0 +1,36 @@
+{% from "icons.html" import icon -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Discover the best second life for everyday objects, one photo at a time.">
+  <title>{% block title %}Unbin · Scan an item{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Unbin home"><span class="brand-mark">{{ icon("cycle") }}</span>unbin<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/"{% if request.path == "/" %} aria-current="page"{% endif %}>Scan</a>
+        <a href="/impact"{% if request.path == "/impact" %} aria-current="page"{% endif %}>My Impact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer container">
+    <span class="footer-brand">unbin<span>.</span></span>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/#how-it-works">How it works</a>
+      <a href="{{ url_for('main.privacy') }}">Privacy</a>
+      <a href="https://github.com/Sudarshan091" aria-label="Sudarshan’s GitHub profile">GitHub {{ icon("external") }}</a>
+    </nav>
+  </footer>
+</body>
+</html>

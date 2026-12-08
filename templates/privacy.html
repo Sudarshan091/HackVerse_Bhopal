@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Unbin · Privacy{% endblock %}
+{% block content %}
+<section class="surface privacy-page" aria-labelledby="privacy-title">
+  <h1 id="privacy-title">Privacy</h1>
+  <h2>Photo analysis</h2>
+  <p>Unbin resizes your upload and removes image metadata before sending a copy to Google Gemini for analysis. Upload a photo of the item and keep faces, labels with addresses, and other personal details out of frame. Unbin stores the analysis and the decision in your journal and discards the uploaded image after processing.</p>
+  <h2>My Impact</h2>
+  <p>A signed cookie identifies your anonymous browser session. The hosted journal stores scans, confirmed actions, and any weight or value you choose to enter. Use <strong>Reset journal</strong> in My Impact to clear the records for your current session.</p>
+  <h2>Live scan limits</h2>
+  <p>Unbin limits public scan requests using a short-lived keyed fingerprint of the network address. The rate-limit database stores counts and expiry times. The interactive demo uses built-in examples and stays outside My Impact.</p>
+  <h2>Demo photo credits</h2>
+  <ul>
+    <li>Representative charger photograph by Arturo Añez. <a href="https://unsplash.com/photos/white-power-adapter-and-usb-cable-on-wooden-surface-eWK6EF5q6pc">Unsplash</a> · <a href="https://unsplash.com/license">Unsplash License</a></li>
+    <li>Representative swollen battery photograph by GolhaMedia. <a href="https://commons.wikimedia.org/wiki/File:Inflated_ExtremeCells_battery_(Samsung_Galaxy_Note_4).jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+  </ul>
+</section>
+{% endblock %}

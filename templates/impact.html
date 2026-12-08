@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %}Unbin · My Impact{% endblock %}
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/impact.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="impact-heading" aria-labelledby="impact-title">
+  <div>
+    <h1 id="impact-title">My Impact</h1>
+    <p>Follow your scans from recommendation to completed recovery.</p>
+  </div>
+  <a id="impact-scan" href="/#scan" class="button option">Scan an item {{ icon("external") }}</a>
+</section>
+
+<p id="journal-status" class="state-message" role="status">Loading your journal…</p>
+<div id="journal-error-state" class="surface journal-panel" hidden>
+  <p id="journal-error" class="error" role="alert"></p>
+  <button type="button" id="retry-journal" class="button option">Try again</button>
+</div>
+
+<div id="journal" hidden>
+  <section id="history-empty" class="surface impact-empty" aria-labelledby="first-journey">
+    <div class="empty-icon">{{ icon("cycle") }}</div>
+    <h2 id="first-journey">Your recovery journey starts with one item.</h2>
+    <p>Scan something you were about to throw away and discover what it could become.</p>
+    <a href="/#scan" id="first-scan" class="button primary">Scan your first item {{ icon("external") }}</a>
+  </section>
+  <div id="journal-data" hidden>
+  <section class="completion-summary" aria-label="Recovery completion">
+    <div class="completion-tally">
+      <strong id="completed-count">0</strong>
+      <span>Completed recovery actions</span>
+    </div>
+    <div class="completion-progress">
+      <label for="completion-meter">Recovery completion</label>
+      <progress id="completion-meter" value="0" max="1" aria-describedby="completion-caption" hidden></progress>
+      <p id="completion-caption"></p>
+    </div>
+  </section>
+  <dl class="metrics" aria-label="Scan totals">
+    <div class="metric surface"><dt>Items scanned</dt><dd id="scanned-count">0</dd></div>
+    <div class="metric surface"><dt>Pending actions</dt><dd id="pending-count">0</dd></div>
+    <div class="metric surface"><dt>Items with hazards flagged</dt><dd id="hazard-count">0</dd></div>
+    <div class="metric surface"><dt>Safety overrides</dt><dd id="safety-override-count">0</dd></div>
+  </dl>
+  <dl class="reported-values" aria-label="User-reported totals" id="reported-values" hidden>
+    <div id="reported-value" class="surface" hidden><dt>Value received · User-reported</dt><dd id="value-total"></dd></div>
+    <div id="reported-weight" class="surface" hidden><dt>Measured weight · User-reported</dt><dd id="weight-total"></dd></div>
+  </dl>
+
+  <div class="journal-grid">
+    <section class="surface journal-panel" aria-labelledby="history-title">
+      <h2 id="history-title">Recent scans</h2>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+    <section class="surface journal-panel" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title">Recovery distribution</h2>
+      <p id="routes-empty" class="journal-empty">After you complete an action, log it from your scan to see the route here.</p>
+      <ul id="route-breakdown" class="route-breakdown" hidden></ul>
+    </section>
+  </div>
+  </div>
+  <div class="journal-footer">
+    <p class="micro">This journal belongs to your current browser session.</p>
+    <button id="reset-journal" class="text-button" type="button" hidden>Reset journal</button>
+  </div>
+</div>
+
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+  <h2 id="reset-title">Reset your journal?</h2>
+  <p id="reset-description">This permanently clears your scans and completed actions from this journal.</p>
+  <p id="reset-status" class="state-message" role="status"></p>
+  <p id="reset-error" class="error" role="alert" hidden></p>
+  <div class="dialog-actions">
+    <button id="cancel-reset" type="button" class="button option" autofocus>Cancel</button>
+    <button id="confirm-reset" type="button" class="button danger">Clear journal</button>
+  </div>
+</dialog>
+<noscript><p>Enable JavaScript to view and manage your journal.</p></noscript>
+{% endblock %}

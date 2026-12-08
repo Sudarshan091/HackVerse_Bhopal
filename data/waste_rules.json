@@ -1,0 +1,91 @@
+{
+  "routes": {
+    "reuse": {
+      "reason": "An intact item can stay in use if its condition suits the intended purpose.",
+      "steps": ["Check that the item is intact and suitable for its intended use.", "Put it back into use or set it aside for a specific purpose."],
+      "prohibited": ["Do not use an item with damage or contamination."]
+    },
+    "repair": {
+      "reason": "A repair assessment can help determine whether the item has a useful second life.",
+      "steps": ["Describe the damage to a qualified repair service.", "Ask for an assessment before deciding whether to proceed."],
+      "prohibited": ["Do not attempt repairs that involve electricity, batteries or hazardous materials."]
+    },
+    "donate": {
+      "reason": "A usable item may find a second home with a group that accepts it.",
+      "steps": ["Ask the recipient whether they accept this item.", "Disclose the condition and include any parts the recipient needs."],
+      "prohibited": ["Do not donate damaged or contaminated items."]
+    },
+    "sell": {
+      "reason": "A usable item can stay in circulation through resale.",
+      "steps": ["Check its condition and disclose wear or missing parts.", "Pass the item on with an accurate description."],
+      "prohibited": ["Do not sell an item you suspect is unsafe."]
+    },
+    "recycle": {
+      "reason": "A dry material stream may recover value when the item is accepted locally.",
+      "steps": ["Keep the item separate from wet waste.", "Ask your dry-waste collector whether they accept this material and how to prepare it."],
+      "prohibited": ["Do not put mixed or contaminated material in the dry recycling stream without checking acceptance."]
+    },
+    "compost": {
+      "reason": "Suitable organic waste can break down in a managed compost system.",
+      "steps": ["Separate the organic material from any packaging.", "Use a compost system that accepts this material or hand it to your wet-waste collector."],
+      "prohibited": ["Do not add packaging or chemically contaminated material to compost."]
+    },
+    "specialized_collection": {
+      "reason": "A dedicated collection route can handle items that need extra care.",
+      "steps": ["Keep this item separate from routine waste.", "Contact your local authority or an authorized collector for handling and handover instructions."],
+      "prohibited": ["Do not put this item into routine recycling or mixed waste."]
+    },
+    "residual_disposal": {
+      "reason": "The item appears unsuitable for the requested recovery route. Local instructions determine its collection stream.",
+      "steps": ["Keep the item separate while you confirm what your collector accepts.", "Follow local instructions for the appropriate segregated collection stream."],
+      "prohibited": ["Do not burn the item or put it into a recycling stream that does not accept it."]
+    },
+    "needs_confirmation": {
+      "reason": "There is insufficient information to choose a recovery route from this photo.",
+      "steps": ["Take a clearer photo of one item or check with your local collector."],
+      "prohibited": ["Do not assume that an unidentified item belongs in ordinary recycling."]
+    }
+  },
+  "categories": {
+    "dry": "Keep recoverable dry materials separate from food and other wet waste.",
+    "wet": "Food scraps mixed into dry waste can contaminate otherwise recoverable materials.",
+    "sanitary": "Sanitary items need secure wrapping and separate handover under local collection instructions.",
+    "special_care": "Routine collection may expose waste handlers to hazardous substances or sharp objects.",
+    "e_waste": "Electronics can contain hazardous components and need a dedicated route when discarded.",
+    "battery_waste": "Batteries can start fires or leak if crushed or mixed into routine waste.",
+    "unknown": "A local collector can help identify the appropriate stream before you discard the item.",
+    "other": "Check the local collection stream before discarding a material with uncertain acceptance."
+  },
+  "hazards": {
+    "damaged_swollen_or_leaking_battery": {
+      "warning": "Possible damaged, swollen or leaking battery. Keep people away and avoid handling it.",
+      "steps": ["Contact the manufacturer or an authorized battery collector for instructions before moving it.", "If it is smoking, overheating or on fire, move away and contact emergency services."],
+      "prohibited": ["Do not charge, press, puncture, open, reuse, sell, donate or attempt to repair it."]
+    },
+    "exposed_wiring_or_burn_marks": {
+      "warning": "Possible electrical damage. The item may present a shock or fire risk.",
+      "steps": ["Keep others away from the item if it is connected to power.", "Ask a qualified professional or authorized e-waste handler how to safely proceed."],
+      "prohibited": ["Do not touch exposed wires, plug in, test, repair at home, sell or donate it."]
+    },
+    "unknown_chemical": {
+      "warning": "Possible unknown chemical. Avoid touching it or opening its container.",
+      "steps": ["Contact the local special-care waste service for safe handling and collection instructions."],
+      "prohibited": ["Do not mix, pour, drain, burn or smell the substance."]
+    },
+    "sharp_or_broken_edges": {
+      "warning": "Possible sharp edges or sharps. Keep others away and avoid direct contact.",
+      "steps": ["Ask your local collector how this sharp item should be contained and handed over."],
+      "prohibited": ["Do not pick it up with bare hands or put loose sharps into a waste bag."]
+    },
+    "potentially_hazardous_contamination": {
+      "warning": "Possible hazardous contamination. Limit contact and keep the item separate.",
+      "steps": ["Ask the local special-care waste service for item-specific instructions."],
+      "prohibited": ["Do not wash it into a drain, compost it or pass it on."]
+    },
+    "other_hazard": {
+      "warning": "A potential hazard was flagged. Keep others away and avoid unnecessary handling.",
+      "steps": ["Ask the appropriate local collection service or a qualified professional how to proceed."],
+      "prohibited": ["Do not disassemble, reuse, sell or donate the item."]
+    }
+  }
+}
